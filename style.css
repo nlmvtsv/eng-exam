@@ -1,0 +1,298 @@
+/* =========================================
+   Общие стили и структура
+========================================= */
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: #f0f2f5; 
+    display: flex; 
+    justify-content: center; 
+    padding: 20px; 
+    margin: 0;
+}
+
+#app { 
+    background: white; 
+    width: 100%; 
+    max-width: 600px; 
+    padding: 30px; 
+    border-radius: 15px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+
+.hidden { 
+    display: none !important; 
+}
+
+h1, h2 {
+    text-align: center;
+    color: #333;
+}
+
+.question-text { 
+    font-size: 1.2rem; 
+    font-weight: 600; 
+    margin-bottom: 20px; 
+    color: #1a1a1a; 
+}
+
+#progress { 
+    color: #666; 
+    font-size: 0.9rem; 
+    margin-bottom: 15px; 
+    font-weight: bold;
+}
+
+/* Кнопки управления (Старт, Проверить, Следующий) */
+.action-btn, #next-btn, #start-screen button, #result-screen button { 
+    margin-top: 20px; 
+    padding: 12px 25px; 
+    background: #007bff; 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: 600; 
+    width: 100%; 
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+.nav-buttons button {
+    margin-top: 0; /* Убираем отступ, так как он теперь у контейнера */
+}
+#retry-btn {
+    margin-top: 20px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: background 0.2s;
+}
+#retry-btn:hover {
+    background: #5a6268;
+}
+
+.action-btn:hover, #next-btn:hover, #start-screen button:hover, #result-screen button:hover {
+    background: #0056b3;
+}
+
+.score-circle { 
+    font-size: 3rem; 
+    font-weight: bold; 
+    color: #007bff; 
+    margin: 20px 0; 
+    text-align: center; 
+}
+
+/* =========================================
+   ТИП 1: Выбор ответа
+========================================= */
+.answer-btn { 
+    display: block; 
+    width: 100%; 
+    padding: 12px 15px; 
+    margin: 8px 0; 
+    border: 2px solid #e0e0e0; 
+    border-radius: 8px; 
+    background: white; 
+    cursor: pointer; 
+    text-align: left; 
+    transition: all 0.2s; 
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.answer-btn:hover:not(:disabled) { 
+    background: #f8f9fa; 
+    border-color: #007bff; 
+}
+
+.answer-btn:disabled {
+    cursor: default;
+    color: #333;
+}
+
+.correct { 
+    background: #d4edda !important; 
+    border-color: #28a745 !important; 
+    color: #155724 !important; 
+}
+
+.wrong { 
+    background: #f8d7da !important; 
+    border-color: #dc3545 !important; 
+    color: #721c24 !important; 
+}
+
+/* =========================================
+   ТИП 2: Соответствие
+========================================= */
+.matching-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.matching-row { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px; 
+    background: #f8f9fa; 
+    border-radius: 8px; 
+    border: 1px solid #e0e0e0;
+}
+
+.matching-row span {
+    flex: 1;
+    padding-right: 15px;
+    font-weight: 500;
+}
+
+select { 
+    padding: 8px; 
+    border-radius: 6px; 
+    border: 2px solid #ccc; 
+    max-width: 50%;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+select:focus {
+    border-color: #007bff;
+}
+
+.correct-input { 
+    border-color: #28a745 !important; 
+    background: #d4edda; 
+    color: #155724;
+}
+
+.wrong-input { 
+    border-color: #dc3545 !important; 
+    background: #f8d7da; 
+    color: #721c24;
+}
+
+/* =========================================
+   ТИП 3: Последовательность (Клики по словам)
+========================================= */
+.answer-area {
+    min-height: 60px;
+    border: 2px dashed #007bff;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #f8f9fa;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.answer-area:empty::before {
+    content: "Кликайте по словам ниже, чтобы собрать предложение...";
+    color: #999;
+    font-style: italic;
+    width: 100%;
+    text-align: center;
+}
+
+.words-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.word-btn {
+    padding: 10px 15px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.word-btn:hover:not(:disabled) {
+    background: #e9ecef;
+    border-color: #007bff;
+    transform: translateY(-2px);
+}
+
+.word-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+.correct-box {
+    border-color: #28a745 !important;
+    background: #d4edda !important;
+}
+
+.wrong-box {
+    border-color: #dc3545 !important;
+    background: #f8d7da !important;
+}
+
+.correction-text {
+    color: #721c24;
+    background: #f8d7da;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    border-left: 5px solid #dc3545;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   Адаптивность (Мобильные телефоны)
+========================================= */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    #app {
+        padding: 20px 15px;
+    }
+    
+    .matching-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .matching-row span {
+        padding-right: 0;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+    
+    select {
+        max-width: 100%;
+    }
+    
+    .answer-area:empty::before {
+        font-size: 0.9rem;
+    }
+    
+    .word-btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Подготовка к тесту</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <h1>Тренажер по менеджменту</h1>
+        <div id="start-screen">
+            <p>Вам будет предложено 35 случайных вопросов.</p>
+            <button onclick="startQuiz()">Начать тест</button>
+        </div>
+        <div id="quiz-container" class="hidden">
+            <div id="progress"></div>
+            <div id="question-box"></div>
+            
+            <div class="nav-buttons">
+                <button id="retry-btn" class="hidden" onclick="retryQuestion()">Ответить заново</button>
+                <button id="next-btn" class="hidden action-btn" onclick="nextQuestion()">Следующий вопрос</button>
+            </div>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Результаты</h2>
+            <div id="stat"></div>
+            <button onclick="location.reload()">Пройти еще раз</button>
+        </div>
+    </div>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
